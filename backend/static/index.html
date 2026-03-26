@@ -1,0 +1,124 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DESCARGA MASIVA FACTURAS SRI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <main class="shell">
+      <section class="hero panel">
+        <div class="eyebrow">Consola de Descarga SRI</div>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <h1>Descarga Masiva Facturas SRI</h1>
+            <p>Carga tu TXT del SRI y ejecuta una corrida auditable de descarga XML con trazabilidad, contraste secundario e incidencias exportables.</p>
+          </div>
+          <div class="signal-card">
+            <span class="signal-title">Modo operativo</span>
+            <strong>Recibidos - maximo 100 claves - workers conservadores</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="panel intake">
+          <div class="section-header">
+            <span>Ingreso</span>
+            <h2>Analiza el archivo fuente</h2>
+          </div>
+          <label class="dropzone" for="file-input">
+            <input id="file-input" type="file" accept=".txt,.tsv,.csv" />
+            <div class="dropzone-copy">
+              <strong>Arrastra tu TXT aqui o haz clic para seleccionarlo</strong>
+              <span>Detectamos encoding, validamos cabecera y deduplicamos claves antes de iniciar.</span>
+            </div>
+          </label>
+          <div id="file-meta" class="file-meta muted">Sin archivo seleccionado.</div>
+          <div class="actions">
+            <button id="analyze-btn" class="primary">Analizar archivo</button>
+          </div>
+        </div>
+
+        <div class="panel summary">
+          <div class="section-header">
+            <span>Resumen inteligente</span>
+            <h2>Lectura automatica del lote</h2>
+          </div>
+          <div id="summary-grid" class="summary-grid empty">
+            <div class="empty-state">Aun no hay datos validados para esta corrida.</div>
+          </div>
+          <div id="insight-panel" class="insight-panel"></div>
+          <div class="actions">
+            <button id="start-btn" class="primary ghost" disabled>Iniciar descarga</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace results-layout">
+        <div class="panel execution">
+          <div class="section-header">
+            <span>Ejecucion</span>
+            <h2>Monitoreo en vivo</h2>
+          </div>
+          <div class="progress-card">
+            <div class="progress-meta">
+              <strong id="progress-label">Sin corrida activa</strong>
+              <span id="progress-fraction">0 / 0</span>
+            </div>
+            <div class="progress-bar"><span id="progress-bar-fill"></span></div>
+          </div>
+          <div id="timeline" class="timeline"></div>
+          <div id="log-list" class="log-list"></div>
+        </div>
+
+        <div class="panel diagnostics">
+          <div class="section-header">
+            <span>Diagnostico del lote</span>
+            <h2>Insights de la corrida</h2>
+          </div>
+          <div id="diagnostic-list" class="diagnostic-list">
+            <div class="empty-state">Los insights apareceran cuando la corrida produzca senales.</div>
+          </div>
+          <div class="section-header compact">
+            <span>Resultados</span>
+            <h2>KPI del lote</h2>
+          </div>
+          <div id="kpi-grid" class="kpi-grid"></div>
+          <div class="actions stacked">
+            <a id="zip-link" class="primary disabled" href="#" target="_blank" rel="noopener noreferrer">Descargar ZIP XML</a>
+            <a id="report-link" class="primary ghost disabled" href="#" target="_blank" rel="noopener noreferrer">Descargar reporte de incidencias</a>
+            <button id="detail-btn" class="primary ghost" disabled>Ver detalle de corrida</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="confirm-dialog" class="confirm-dialog">
+      <form method="dialog" class="dialog-card">
+        <h3>Confirmar corrida</h3>
+        <p id="confirm-copy"></p>
+        <label class="worker-select">
+          <span>Workers</span>
+          <select id="worker-count">
+            <option value="1">1 - modo seguro</option>
+            <option value="2" selected>2 - recomendado</option>
+            <option value="3">3 - maximo</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary">Cancelar</button>
+          <button id="confirm-start-btn" value="default" class="primary">Iniciar descarga</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SRI Downloader Helper V.1.0</title>
+    <link rel="icon" type="image/png" href="logo_favicon_sri_downloader.png" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="hero">
+        <div class="brand-row">
+          <img class="brand-logo" src="logo_favicon_sri_downloader.png" alt="Logo SRI Downloader Helper" />
+          <div class="brand-copy">
+            <p class="eyebrow">SRI portal automation</p>
+            <h1>SRI Downloader Helper</h1>
+            <p class="subtitle">Version 1.0 para descargas automáticas de XML y PDF.</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card card-glow">
+        <div class="status-row">
+          <span class="label">Página</span>
+          <span id="pageStatus" class="badge badge-muted">Verificando...</span>
+        </div>
+        <div class="status-grid">
+          <div>
+            <span class="label">Filas visibles</span>
+            <strong id="rowCount">-</strong>
+          </div>
+          <div>
+            <span class="label">XML visibles</span>
+            <strong id="xmlCount">-</strong>
+          </div>
+          <div>
+            <span class="label">PDF visibles</span>
+            <strong id="pdfCount">-</strong>
+          </div>
+          <div>
+            <span class="label">Paginación</span>
+            <strong id="paginationStatus">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card form-card">
+        <label class="field">
+          <span>Tipo de descarga</span>
+          <select id="downloadType">
+            <option value="xml">Solo XML</option>
+            <option value="pdf">Solo PDF</option>
+            <option value="both">XML y PDF</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Espera entre clics (ms)</span>
+          <input id="delayMs" type="number" min="500" max="10000" step="100" value="1800" />
+        </label>
+
+        <label class="field checkbox">
+          <input id="includePagination" type="checkbox" checked />
+          <span>Avanzar por todas las páginas detectadas</span>
+        </label>
+
+        <label class="field checkbox">
+          <input id="skipDownloaded" type="checkbox" checked />
+          <span>Evitar repetir enlaces ya visitados en esta ejecución</span>
+        </label>
+      </section>
+
+      <section class="card progress-card">
+        <div class="status-row">
+          <span class="label">Estado</span>
+          <span id="runStatus" class="badge badge-muted">En espera</span>
+        </div>
+        <p id="runMessage" class="run-message">Abre la tabla del SRI y consulta los comprobantes antes de iniciar.</p>
+        <div class="progress">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressText">0 / 0</span>
+          <span id="pageText">Página 0</span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="refreshButton" class="button button-secondary" type="button">Actualizar</button>
+        <button id="startButton" class="button button-primary" type="button">Iniciar</button>
+        <button id="stopButton" class="button button-danger" type="button">Detener</button>
+      </section>
+
+      <footer class="footer-note">
+        <p>Chrome puede pedir permiso para múltiples descargas desde el dominio del SRI.</p>
+        <p class="signature">SRI Downloader Helper V.1.0 (c) DMM 2026</p>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
